@@ -19,6 +19,13 @@ colorword() {
     printf '\033[%sm%s\033[0m' "$color" "$*"
 }
 
+#Local Exports
+
+# Machine-local configuration
+if [[ -r "$HOME/.bashrc.local" ]]; then
+    source "$HOME/.bashrc.local"
+fi
+
 #Declare Dotfiles Git repository
 dotfiles() {
     git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" "$@"
