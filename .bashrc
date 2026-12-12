@@ -37,7 +37,7 @@ export EDITOR='vim'
 ##Oh-My-Bash
 OSH="$HOME/.oh-my-bash"
 OSH_CUSTOM="$HOME/.oh-my-bash-custom"
-OSH_THEME="dave"
+OSH_THEME="powerline-icon"
 # OMB_CASE_SENSITIVE="true"
 # OMB_HYPHEN_SENSITIVE="false"
 # DISABLE_AUTO_UPDATE="true"
