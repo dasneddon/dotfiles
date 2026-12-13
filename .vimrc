@@ -101,5 +101,21 @@ nnoremap <F8> :set number!<CR>
 " F9: Toggle paste mode
 nnoremap <F9> :set paste!<CR>
 
+" ==========================================
 " Centralized swap file storage
+" ==========================================
+
 set directory^=~/.vim/swap//
+
+" ==========================================
+" Visually wrap text without inserting newlines
+" ==========================================
+"
+set wrap
+set linebreak
+set textwidth=0
+set wrapmargin=0
+set formatoptions-=t
+set formatoptions-=c
+set formatoptions-=a
+set breakindent
