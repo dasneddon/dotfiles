@@ -52,10 +52,10 @@ TERM xterm*
 # Background color codes:
 # 40=black 41=red 42=green 43=yellow 44=blue 45=magenta 46=cyan 47=white
 #NORMAL 00 # no color code at all
-#FILE 00 # regular file: use no color at all
+FILE 38;2;216;222;233 # regular file: use no color at all
 RESET 0 # reset to "normal" color
-DIR 04;01 # directory
-LINK 01;36 # symbolic link. (If you set this to 'target' instead of a
+DIR 01;38;2;129;161;193 # directory
+LINK 01;38;2;136;192;208 # symbolic link. (If you set this to 'target' instead of a
  # numerical value, the color is as for the file pointed to.)
 MULTIHARDLINK 00 # regular file with more than one link
 FIFO 40;33 # pipe
@@ -63,7 +63,7 @@ SOCK 01;35 # socket
 DOOR 01;35 # door
 BLK 40;33;01 # block device driver
 CHR 40;33;01 # character device driver
-ORPHAN 40;31;01 # symlink to nonexistent file, or non-stat'able file ...
+ORPHAN 01;38;2;191;97;106 # symlink to nonexistent file, or non-stat'able file ...
 MISSING 00 # ... and the files they point to
 SETUID 37;41 # file that is setuid (u+s)
 SETGID 30;43 # file that is setgid (g+s)
@@ -72,7 +72,7 @@ STICKY_OTHER_WRITABLE 30;42 # dir that is sticky and other-writable (+t,o+w)
 OTHER_WRITABLE 34;42 # dir that is other-writable (o+w) and not sticky
 STICKY 37;44 # dir with the sticky bit set (+t) and not other-writable
 # This is for files with execute permission:
-EXEC 01;32
+EXEC 01;38;2;163;190;140
 # ===================================================================
 # File extension attributes
 # ===================================================================
@@ -93,141 +93,141 @@ EXEC 01;32
 #.sh 01;32
 #.csh 01;32
 # archives or compressed (bright red)
-.tar 01;31
-.tgz 01;31
-.arc 01;31
-.arj 01;31
-.taz 01;31
-.lha 01;31
-.lz4 01;31
-.lzh 01;31
-.lzma 01;31
-.tlz 01;31
-.txz 01;31
-.tzo 01;31
-.t7z 01;31
-.zip 01;31
-.z 01;31
-.dz 01;31
-.gz 01;31
-.lrz 01;31
-.lz 01;31
-.lzo 01;31
-.xz 01;31
-.zst 01;31
-.tzst 01;31
-.bz2 01;31
-.bz 01;31
-.tbz 01;31
-.tbz2 01;31
-.tz 01;31
-.deb 01;31
-.rpm 01;31
-.jar 01;31
-.war 01;31
-.ear 01;31
-.sar 01;31
-.rar 01;31
-.alz 01;31
-.ace 01;31
-.zoo 01;31
-.cpio 01;31
-.7z 01;31
-.rz 01;31
-.cab 01;31
-.wim 01;31
-.swm 01;31
-.dwm 01;31
-.esd 01;31
+.tar 38;2;208;135;112
+.tgz 38;2;208;135;112
+.arc 38;2;208;135;112
+.arj 38;2;208;135;112
+.taz 38;2;208;135;112
+.lha 38;2;208;135;112
+.lz4 38;2;208;135;112
+.lzh 38;2;208;135;112
+.lzma 38;2;208;135;112
+.tlz 38;2;208;135;112
+.txz 38;2;208;135;112
+.tzo 38;2;208;135;112
+.t7z 38;2;208;135;112
+.zip 38;2;208;135;112
+.z 38;2;208;135;112
+.dz 38;2;208;135;112
+.gz 38;2;208;135;112
+.lrz 38;2;208;135;112
+.lz 38;2;208;135;112
+.lzo 38;2;208;135;112
+.xz 38;2;208;135;112
+.zst 38;2;208;135;112
+.tzst 38;2;208;135;112
+.bz2 38;2;208;135;112
+.bz 38;2;208;135;112
+.tbz 38;2;208;135;112
+.tbz2 38;2;208;135;112
+.tz 38;2;208;135;112
+.deb 38;2;208;135;112
+.rpm 38;2;208;135;112
+.jar 38;2;208;135;112
+.war 38;2;208;135;112
+.ear 38;2;208;135;112
+.sar 38;2;208;135;112
+.rar 38;2;208;135;112
+.alz 38;2;208;135;112
+.ace 38;2;208;135;112
+.zoo 38;2;208;135;112
+.cpio 38;2;208;135;112
+.7z 38;2;208;135;112
+.rz 38;2;208;135;112
+.cab 38;2;208;135;112
+.wim 38;2;208;135;112
+.swm 38;2;208;135;112
+.dwm 38;2;208;135;112
+.esd 38;2;208;135;112
 # image formats
-.avif 01;35
-.jpg 01;35
-.jpeg 01;35
-.mjpg 01;35
-.mjpeg 01;35
-.gif 01;35
-.bmp 01;35
-.pbm 01;35
-.pgm 01;35
-.ppm 01;35
-.tga 01;35
-.xbm 01;35
-.xpm 01;35
-.tif 01;35
-.tiff 01;35
-.png 01;35
-.svg 01;35
-.svgz 01;35
-.mng 01;35
-.pcx 01;35
-.mov 01;35
-.mpg 01;35
-.mpeg 01;35
-.m2v 01;35
-.mkv 01;35
-.webm 01;35
-.webp 01;35
-.ogm 01;35
-.mp4 01;35
-.m4v 01;35
-.mp4v 01;35
-.vob 01;35
-.qt 01;35
-.nuv 01;35
-.wmv 01;35
-.asf 01;35
-.rm 01;35
-.rmvb 01;35
-.flc 01;35
-.avi 01;35
-.fli 01;35
-.flv 01;35
-.gl 01;35
-.dl 01;35
-.xcf 01;35
-.xwd 01;35
-.yuv 01;35
-.cgm 01;35
-.emf 01;35
+.avif 38;2;180;142;173
+.jpg 38;2;180;142;173
+.jpeg 38;2;180;142;173
+.mjpg 38;2;180;142;173
+.mjpeg 38;2;180;142;173
+.gif 38;2;180;142;173
+.bmp 38;2;180;142;173
+.pbm 38;2;180;142;173
+.pgm 38;2;180;142;173
+.ppm 38;2;180;142;173
+.tga 38;2;180;142;173
+.xbm 38;2;180;142;173
+.xpm 38;2;180;142;173
+.tif 38;2;180;142;173
+.tiff 38;2;180;142;173
+.png 38;2;180;142;173
+.svg 38;2;180;142;173
+.svgz 38;2;180;142;173
+.mng 38;2;180;142;173
+.pcx 38;2;180;142;173
+.mov 38;2;180;142;173
+.mpg 38;2;180;142;173
+.mpeg 38;2;180;142;173
+.m2v 38;2;180;142;173
+.mkv 38;2;180;142;173
+.webm 38;2;180;142;173
+.webp 38;2;180;142;173
+.ogm 38;2;180;142;173
+.mp4 38;2;180;142;173
+.m4v 38;2;180;142;173
+.mp4v 38;2;180;142;173
+.vob 38;2;180;142;173
+.qt 38;2;180;142;173
+.nuv 38;2;180;142;173
+.wmv 38;2;180;142;173
+.asf 38;2;180;142;173
+.rm 38;2;180;142;173
+.rmvb 38;2;180;142;173
+.flc 38;2;180;142;173
+.avi 38;2;180;142;173
+.fli 38;2;180;142;173
+.flv 38;2;180;142;173
+.gl 38;2;180;142;173
+.dl 38;2;180;142;173
+.xcf 38;2;180;142;173
+.xwd 38;2;180;142;173
+.yuv 38;2;180;142;173
+.cgm 38;2;180;142;173
+.emf 38;2;180;142;173
 # https://wiki.xiph.org/MIME_Types_and_File_Extensions
-.ogv 01;35
-.ogx 01;35
+.ogv 38;2;180;142;173
+.ogx 38;2;180;142;173
 # audio formats
-.aac 00;36
-.au 00;36
-.flac 00;36
-.m4a 00;36
-.mid 00;36
-.midi 00;36
-.mka 00;36
-.mp3 00;36
-.mpc 00;36
-.ogg 00;36
-.ra 00;36
-.wav 00;36
+.aac 38;2;143;188;187
+.au 38;2;143;188;187
+.flac 38;2;143;188;187
+.m4a 38;2;143;188;187
+.mid 38;2;143;188;187
+.midi 38;2;143;188;187
+.mka 38;2;143;188;187
+.mp3 38;2;143;188;187
+.mpc 38;2;143;188;187
+.ogg 38;2;143;188;187
+.ra 38;2;143;188;187
+.wav 38;2;143;188;187
 # https://wiki.xiph.org/MIME_Types_and_File_Extensions
-.oga 00;36
-.opus 00;36
-.spx 00;36
-.xspf 00;36
+.oga 38;2;143;188;187
+.opus 38;2;143;188;187
+.spx 38;2;143;188;187
+.xspf 38;2;143;188;187
 # backup files
-*~ 00;90
-*# 00;90
-.bak 00;90
-.old 00;90
-.orig 00;90
-.part 00;90
-.rej 00;90
-.swp 00;90
-.tmp 00;90
-.dpkg-dist 00;90
-.dpkg-old 00;90
-.ucf-dist 00;90
-.ucf-new 00;90
-.ucf-old 00;90
-.rpmnew 00;90
-.rpmorig 00;90
-.rpmsave 00;90
+*~ 38;2;235;203;139
+*# 38;2;235;203;139
+.bak 38;2;235;203;139
+.old 38;2;235;203;139
+.orig 38;2;235;203;139
+.part 38;2;235;203;139
+.rej 38;2;235;203;139
+.swp 38;2;235;203;139
+.tmp 38;2;235;203;139
+.dpkg-dist 38;2;235;203;139
+.dpkg-old 38;2;235;203;139
+.ucf-dist 38;2;235;203;139
+.ucf-new 38;2;235;203;139
+.ucf-old 38;2;235;203;139
+.rpmnew 38;2;235;203;139
+.rpmorig 38;2;235;203;139
+.rpmsave 38;2;235;203;139
 #
 # Subsequent TERM or COLORTERM entries, can be used to add / override
 # config specific to those matching environment variables.
