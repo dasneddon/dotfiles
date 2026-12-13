@@ -24,6 +24,12 @@ if [[ ! -f "$OSH_DIR/oh-my-bash.sh" ]]; then
     echo "Installed Oh My Bash"
 fi
 
+# Create ~/.vim/swap
+if [[ ! -f "$HOME/.vim/swap" ]]; then
+    mkdir -p "$HOME/.vim/swap"
+    echo "Created vim swap directory"
+fi
+
 # Force-overwrite existing configuration files
 
 rsync -aI \

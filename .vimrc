@@ -100,3 +100,6 @@ nnoremap <F8> :set number!<CR>
 
 " F9: Toggle paste mode
 nnoremap <F9> :set paste!<CR>
+
+" Centralized swap file storage
+set directory^=~/.vim/swap//
