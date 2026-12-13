@@ -25,7 +25,7 @@ if [[ ! -f "$OSH_DIR/oh-my-bash.sh" ]]; then
 fi
 
 # Create ~/.vim/swap
-if [[ ! -f "$HOME/.vim/swap" ]]; then
+if [[ ! -d "$HOME/.vim/swap" ]]; then
     mkdir -p "$HOME/.vim/swap"
     echo "Created vim swap directory"
 fi
