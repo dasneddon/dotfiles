@@ -37,12 +37,6 @@ REPO="$(cd "$SCRIPT_DIR/.." && pwd -P)"
 
 echo "=== Installing dotfiles ==="
 
-# Ensure the Oh My Bash submodule is available
-if [[ ! -f "$REPO/oh-my-bash/oh-my-bash.sh" ]]; then
-    echo "Initializing Oh My Bash..."
-    git -C "$REPO" submodule update --init --recursive
-fi
-
 bash "$SCRIPT_DIR/sync-dotfiles.sh"
 
 echo

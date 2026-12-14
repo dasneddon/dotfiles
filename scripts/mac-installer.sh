@@ -67,12 +67,6 @@ else
     echo "Fastfetch already installed."
 fi
 
-# Ensure the Oh My Bash submodule is available
-if [[ ! -f "$REPO/oh-my-bash/oh-my-bash.sh" ]]; then
-    echo "Initializing Oh My Bash..."
-    git -C "$REPO" submodule update --init --recursive
-fi
-
 # Register Homebrew Bash as a valid login shell
 if ! grep -Fxq "$BASH_PATH" /etc/shells; then
     echo "Registering Homebrew Bash..."
