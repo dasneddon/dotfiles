@@ -311,5 +311,5 @@ THEME_CHECK_SUDO=true
 if command -v thefuck >/dev/null 2>&1; then
     eval "$(thefuck --alias)"
 else
-    echo "Install The Fuck"
+    echo "Install The Fuck" >&2
 fi
