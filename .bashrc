@@ -307,3 +307,9 @@ LAST_STATUS_THEME_PROMPT_COLOR_SUCCESS="#466B45"
 CLOCK_THEME_PROMPT_COLOR="#434C5E"
 PYTHON_VENV_THEME_PROMPT_COLOR="#B48EAD"
 THEME_CHECK_SUDO=true
+# The Fuck command correction
+if command -v thefuck >/dev/null 2>&1; then
+    eval "$(thefuck --alias)"
+else
+    echo "Install The Fuck"
+fi
