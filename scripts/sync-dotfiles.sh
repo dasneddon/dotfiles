@@ -16,11 +16,16 @@ fi
 # Pull latest changes without interactive authentication
 GIT_TERMINAL_PROMPT=0 git -C "$REPO" pull --ff-only
 
-# Install Oh My Bash if missing
-if [[ ! -f "$OSH_DIR/oh-my-bash.sh" ]]; then
-    git -C "$REPO" submodule update --init --recursive
-    mkdir -p "$OSH_DIR"
-    rsync -a --exclude='/.git' "$REPO/oh-my-bash/" "$OSH_DIR/"
+# Repair Oh My Bash installations without Git metadata
+if [[ -e "$OSH_DIR" && ! -e "$OSH_DIR/.git" ]]; then
+    BACKUP="${OSH_DIR}.backup.$(date +%Y%m%d-%H%M%S)"
+    mv "$OSH_DIR" "$BACKUP"
+    echo "Backed up existing Oh My Bash to $BACKUP"
+fi
+
+# Install Oh My Bash from upstream
+if [[ ! -e "$OSH_DIR" ]]; then
+    git clone "$OSH_URL" "$OSH_DIR"
     echo "Installed Oh My Bash"
 fi
 
