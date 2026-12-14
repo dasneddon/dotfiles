@@ -308,8 +308,8 @@ CLOCK_THEME_PROMPT_COLOR="#434C5E"
 PYTHON_VENV_THEME_PROMPT_COLOR="#B48EAD"
 THEME_CHECK_SUDO=true
 # The Fuck command correction
-if command -v fuck >/dev/null 2>&1; then
+if command -v thefuck >/dev/null 2>&1; then
     eval "$(thefuck --alias)"
 else
-    echo "Install The Fuck" >&2
+    echo "Install The Fuck"
 fi
