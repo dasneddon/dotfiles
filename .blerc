@@ -52,3 +52,6 @@ bleopt complete_auto_delay=150
 bleopt complete_menu_complete=1
 bleopt complete_menu_filter=1
 bleopt complete_ambiguous=1
+
+# Share command history between shell sessions
+bleopt history_share=1

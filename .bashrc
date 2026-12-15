@@ -361,6 +361,22 @@ export FZF_DEFAULT_OPTS="\
 --height=40% \
 --layout=reverse"
 
+# Bash history configuration
+HISTSIZE=100000
+HISTFILESIZE=200000
+HISTCONTROL=ignoreboth:erasedups
+HISTTIMEFORMAT='%F %T  '
+
+shopt -s histappend
+shopt -s cmdhist
+shopt -s lithist
+
+# Fuzzy history search configuration
+export FZF_CTRL_R_OPTS="--exact --preview 'echo {}' --preview-window down:3:wrap"
+
+# Vim-style command-line editing
+set -o vi
+
 # Attach Bash Line Editor
 if [[ -n "${BLE_VERSION:-}" ]]; then
     ble-attach
