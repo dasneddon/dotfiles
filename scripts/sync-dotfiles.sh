@@ -48,3 +48,8 @@ rsync -aI \
     --exclude='/.gitmodules' \
     "$REPO/" "$DEST/"
 
+# Ensure interactive shell enhancements are installed
+if [[ -f "$REPO/scripts/install-shell-tools.sh" ]]; then
+    bash "$REPO/scripts/install-shell-tools.sh" ||
+        printf 'Shell tools installation incomplete.\n' >&2
+fi

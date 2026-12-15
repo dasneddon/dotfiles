@@ -6,6 +6,13 @@ if [[ -n ${_BASHRC_LOADED:-} ]]; then
     return 0
 fi
 _BASHRC_LOADED=1
+
+# Initialize Bash Line Editor
+if [[ -t 0 && -t 1 &&
+      -r "$HOME/.local/share/blesh/ble.sh" ]]; then
+    source "$HOME/.local/share/blesh/ble.sh" --attach=none
+fi
+
 # Enable the subsequent settings only in interactive sessions
 case $- in
   *i*) ;;
@@ -312,4 +319,39 @@ if command -v thefuck >/dev/null 2>&1; then
     eval "$(thefuck --alias)"
 else
     echo "Install The Fuck" >&2
+fi
+
+# Extended Bash functionality
+shopt -s globstar
+shopt -s extglob
+shopt -s autocd
+shopt -s cdspell
+shopt -s dirspell
+shopt -s histappend
+shopt -s checkwinsize
+
+# Cross-platform programmable completion
+if [[ -z "${BASH_COMPLETION_VERSINFO[0]:-}" ]]; then
+    case "$(uname -s)" in
+        Darwin)
+            if [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
+                source /opt/homebrew/etc/profile.d/bash_completion.sh
+            fi
+            ;;
+        Linux)
+            if [[ -r /usr/share/bash-completion/bash_completion ]]; then
+                source /usr/share/bash-completion/bash_completion
+            fi
+            ;;
+    esac
+fi
+
+# Intelligent directory navigation
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init bash)"
+fi
+
+# Attach Bash Line Editor
+if [[ -n "${BLE_VERSION:-}" ]]; then
+    ble-attach
 fi
