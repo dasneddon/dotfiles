@@ -351,6 +351,16 @@ if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init bash)"
 fi
 
+# Nordic fzf colors
+export FZF_DEFAULT_OPTS="\
+--color=fg:#d8dee9,bg:#2e3440,hl:#88c0d0 \
+--color=fg+:#eceff4,bg+:#434c5e,hl+:#88c0d0 \
+--color=info:#81a1c1,prompt:#88c0d0,pointer:#88c0d0 \
+--color=marker:#a3be8c,spinner:#81a1c1,header:#616e88 \
+--border=rounded \
+--height=40% \
+--layout=reverse"
+
 # Attach Bash Line Editor
 if [[ -n "${BLE_VERSION:-}" ]]; then
     ble-attach
