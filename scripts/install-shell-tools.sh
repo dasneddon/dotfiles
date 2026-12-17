@@ -7,6 +7,8 @@ set -euo pipefail
 OS="$(uname -s)"
 BLE_DIR="$HOME/.local/share/blesh"
 BLE_SRC="$HOME/.local/src/ble.sh"
+RELOAD_FLAG=false
+INSTALL_FAILED=false
 
 # Never install user configuration as root.
 if [[ "$EUID" -eq 0 ]]; then
@@ -47,41 +49,66 @@ install_package() {
 ensure_command() {
     local cmd="$1"
     local package="${2:-$1}"
+    local reload="${3:-false}"
 
     if ! command -v "$cmd" >/dev/null 2>&1; then
-        install_package "$package" ||
+        if install_package "$package" &&
+            command -v "$cmd" >/dev/null 2>&1; then
+
+            printf 'Installed %s\n' "$package"
+
+            if [[ "$reload" == true ]]; then
+                RELOAD_FLAG=true
+            fi
+        else
             printf 'Could not install %s\n' "$package" >&2
+            INSTALL_FAILED=true
+        fi
     fi
 }
 
 # Common dependencies
 ensure_command git
 ensure_command gawk
-ensure_command fzf
-ensure_command zoxide
+ensure_command fzf fzf true
+ensure_command zoxide zoxide true
 
 # Platform-specific dependencies
 case "$OS" in
     Darwin)
         ensure_command gmake make
-        MAKE=gmake
+        MAKE="gmake"
 
-        if [[ ! -r /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
-            install_package bash-completion@2 || true
-        fi
+        BREW_PREFIX="${HOMEBREW_PREFIX:-$(brew --prefix)}"
+        COMPLETION_FILE="$BREW_PREFIX/etc/profile.d/bash_completion.sh"
+        COMPLETION_PACKAGE="bash-completion@2"
         ;;
+
     Linux)
         ensure_command make
-        MAKE=make
+        MAKE="make"
 
-        if [[ ! -r /usr/share/bash-completion/bash_completion ]]; then
-            install_package bash-completion || true
-        fi
+        COMPLETION_FILE="/usr/share/bash-completion/bash_completion"
+        COMPLETION_PACKAGE="bash-completion"
         ;;
+
     *)
         exit 0
         ;;
 esac
+
+# Install programmable completion if missing
+if [[ ! -r "$COMPLETION_FILE" ]]; then
+    if install_package "$COMPLETION_PACKAGE" &&
+        [[ -r "$COMPLETION_FILE" ]]; then
+
+        printf 'Installed Bash completion.\n'
+        RELOAD_FLAG=true
+    else
+        printf 'Could not install Bash completion.\n' >&2
+        INSTALL_FAILED=true
+    fi
+fi
 
 # Install ble.sh only if it is missing.
 if [[ ! -r "$BLE_DIR/ble.sh" ]]; then
@@ -100,5 +127,22 @@ if [[ ! -r "$BLE_DIR/ble.sh" ]]; then
     "$MAKE" -C "$BLE_SRC" \
         INSDIR="$BLE_DIR" install
 
-    printf 'ble.sh installation complete.\n'
+    if [[ -r "$BLE_DIR/ble.sh" ]]; then
+        printf 'ble.sh installation complete.\n'
+        RELOAD_FLAG=true
+    else
+        printf 'ble.sh installation failed.\n' >&2
+        INSTALL_FAILED=true
+    fi
 fi
+
+# Report installation results to the calling script
+if [[ "$INSTALL_FAILED" == true ]]; then
+    exit 1
+fi
+
+if [[ "$RELOAD_FLAG" == true ]]; then
+    exit 100
+fi
+
+exit 0

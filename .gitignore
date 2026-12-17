@@ -29,3 +29,5 @@ id_ecdsa
 *.swo
 *.wip
 *~
+
+.Rhistory

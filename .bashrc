@@ -1,8 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 David Sneddon
-##Bash Initializaion
-#Prevent duplicate initialization
-if [[ -n ${_BASHRC_LOADED:-} ]]; then
+
+# Enable settings only in interactive sessions
+case $- in
+    *i*) ;;
+    *) return ;;
+esac
+
+# Prevent duplicate initialization
+if [[ -n "${_BASHRC_LOADED:-}" ]]; then
     return 0
 fi
 _BASHRC_LOADED=1
@@ -12,12 +18,6 @@ if [[ -t 0 && -t 1 &&
       -r "$HOME/.local/share/blesh/ble.sh" ]]; then
     source "$HOME/.local/share/blesh/ble.sh" --attach=none
 fi
-
-# Enable the subsequent settings only in interactive sessions
-case $- in
-  *i*) ;;
-    *) return;;
-esac
 
 ##Color Words
 colorword() {
@@ -33,9 +33,41 @@ if [[ -r "$HOME/.bashrc.local" ]]; then
     source "$HOME/.bashrc.local"
 fi
 
-#Declare Dotfiles Git repository
+# Dotfiles Git repository
 dotfiles() {
-    git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" "$@"
+    git -C "$HOME/dotfiles" "$@"
+}
+
+# Synchronize dotfiles and reload Bash when necessary
+sync-dotfiles() {
+    local status=0
+
+    "$BASH" "$HOME/dotfiles/scripts/sync-dotfiles.sh" ||
+        status=$?
+
+    case "$status" in
+        0)
+            return 0
+            ;;
+        100)
+            printf 'Reloading Bash configuration...\n'
+
+            # Preserve current command history
+            history -a
+
+            # Preserve login shell status
+            if shopt -q login_shell; then
+                export DOTFILES_RELOADED=1
+                exec "$BASH" -il
+            else
+                exec "$BASH" -i
+            fi
+            ;;
+        *)
+            printf 'Dotfiles synchronization failed.\n' >&2
+            return "$status"
+            ;;
+    esac
 }
 
 export LANG=en_US.UTF-8
@@ -56,7 +88,7 @@ COMPLETION_WAITING_DOTS="true"
 # DISABLE_UNTRACKED_FILES_DIRTY="true"
 # SCM_GIT_DISABLE_UNTRACKED_DIRTY="true"
 # SCM_GIT_IGNORE_UNTRACKED="true"
-HIST_STAMPS=[yyyy-mm-dd]
+HIST_STAMPS="[yyyy-mm-dd]"
 #OMB_DEFAULT_ALIASES="check"
 OMB_USE_SUDO=true
 OMB_PROMPT_SHOW_PYTHON_VENV=true
@@ -86,7 +118,17 @@ source "$OSH"/oh-my-bash.sh
 ## Paths
 
 # Common user binary directories
-export PATH="$PATH:$HOME/bin:$HOME/.local/bin:$HOME/.cargo/bin"
+for dir in "$HOME/bin" "$HOME/.local/bin" "$HOME/.cargo/bin"; do
+    [[ -d "$dir" ]] || continue
+
+    case ":$PATH:" in
+        *":$dir:"*) ;;
+        *) PATH="${PATH:+$PATH:}$dir" ;;
+    esac
+done
+
+unset dir
+export PATH
 
 # Machine-specific paths
 if [[ -r "$HOME/.path" ]]; then
@@ -240,7 +282,7 @@ case "$FAMILY" in
 
             echo "Package manager recognized as $(colorword 35 macOS) based $(colorword '1;35' Homebrew)."
         else
-            echo "$(colorword '5;31' 'Homebrew is not installed or not in PATH.')"
+            printf '%s\n' "$(colorword '5;31' 'Homebrew is not installed or not in PATH.')"
         fi
         ;;
 
@@ -264,7 +306,7 @@ case "$FAMILY" in
 
             *)
                 echo "Package manager recognized as $(colorword 32 SUSE) based $(colorword 32 Zypper)."
-                echo "$(colorword '5;31' 'No update alias set, unsupported SUSE distribution.')"
+                printf '%s\n' "$(colorword '5;31' 'No update alias set, unsupported SUSE distribution.')"
                 ;;
         esac
         ;;
@@ -288,7 +330,7 @@ case "$FAMILY" in
         ;;
 
     *)
-        echo "$(colorword '5;31' 'Bash does not recognise this distribution, update dotfiles.')"
+        printf '%s\n' "$(colorword '5;31' 'Bash does not recognise this distribution, update dotfiles.')"
         ;;
 
 esac
@@ -327,15 +369,20 @@ shopt -s extglob
 shopt -s autocd
 shopt -s cdspell
 shopt -s dirspell
-shopt -s histappend
 shopt -s checkwinsize
 
 # Cross-platform programmable completion
 if [[ -z "${BASH_COMPLETION_VERSINFO[0]:-}" ]]; then
     case "$(uname -s)" in
         Darwin)
-            if [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
-                source /opt/homebrew/etc/profile.d/bash_completion.sh
+            if command -v brew >/dev/null 2>&1; then
+                BREW_PREFIX="${HOMEBREW_PREFIX:-$(brew --prefix)}"
+
+                if [[ -r "$BREW_PREFIX/etc/profile.d/bash_completion.sh" ]]; then
+                    source "$BREW_PREFIX/etc/profile.d/bash_completion.sh"
+                fi
+
+                unset BREW_PREFIX
             fi
             ;;
         Linux)

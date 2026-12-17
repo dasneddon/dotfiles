@@ -1,30 +1,58 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 David Sneddon
-# Synchronize dotfiles on interactive login
+
+# Include user's private bin directory
+if [ -d "$HOME/bin" ]; then
+    case ":$PATH:" in
+        *":$HOME/bin:"*) ;;
+        *) PATH="$HOME/bin:$PATH" ;;
+    esac
+fi
+
+# Include user's local bin directory
+if [ -d "$HOME/.local/bin" ]; then
+    case ":$PATH:" in
+        *":$HOME/.local/bin:"*) ;;
+        *) PATH="$HOME/.local/bin:$PATH" ;;
+    esac
+fi
+
+# Include Go binaries
+case ":$PATH:" in
+    *:/usr/local/go/bin:*) ;;
+    *) PATH="$PATH:/usr/local/go/bin" ;;
+esac
+
+export PATH
+# Synchronize dotfiles on interactive Bash login
 case $- in
     *i*)
-        if [ -x "$HOME/dotfiles/scripts/sync-dotfiles.sh" ]; then
-            "$HOME/dotfiles/scripts/sync-dotfiles.sh" ||
-                echo "Dotfiles synchronization failed" >&2
+        if [ -n "${BASH_VERSION:-}" ]; then
+            if [ "${DOTFILES_RELOADED:-0}" = 1 ]; then
+                unset DOTFILES_RELOADED
+            elif [ -f "$HOME/dotfiles/scripts/sync-dotfiles.sh" ]; then
+                if "$BASH" "$HOME/dotfiles/scripts/sync-dotfiles.sh"; then
+                    :
+                else
+                    case $? in
+                        100)
+                            printf 'Reloading Bash configuration...\n'
+                            export DOTFILES_RELOADED=1
+                            exec "$BASH" -il
+                            ;;
+                        *)
+                            printf 'Dotfiles synchronization failed.\n' >&2
+                            ;;
+                    esac
+                fi
+            fi
         fi
         ;;
 esac
-# if running bash
-if [ -n "$BASH_VERSION" ]; then
-    # include .bashrc if it exists
+
+# Include .bashrc when running Bash
+if [ -n "${BASH_VERSION:-}" ]; then
     if [ -f "$HOME/.bashrc" ]; then
-	. "$HOME/.bashrc"
+        . "$HOME/.bashrc"
     fi
 fi
-
-# set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/bin" ] ; then
-    PATH="$HOME/bin:$PATH"
-fi
-
-# set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/.local/bin" ] ; then
-    PATH="$HOME/.local/bin:$PATH"
-fi
-
-export PATH=$PATH:/usr/local/go/bin
