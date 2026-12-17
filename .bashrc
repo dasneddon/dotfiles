@@ -616,10 +616,6 @@ export FZF_CTRL_R_OPTS="--exact --preview 'echo {}' --preview-window down:3:wrap
 # Vim-style command-line editing
 set -o vi
 
-# Attach Bash Line Editor
-if [[ -n "${BLE_VERSION:-}" ]]; then
-    ble-attach
-fi
 
 # Always display username and hostname in Powerline prompt
 if [[ "$OSH_THEME" == "powerline-icon" ]]; then
@@ -666,4 +662,14 @@ if [[ "$OSH_THEME" == "powerline-icon" ]]; then
             _omb_util_print "${icon_fg}${OMB_THEME_POWERLINE_ICON_USER}${text_fg} $user_info${clock:+ $clock}|$color|$secondary_color"
         fi
     }
+fi
+
+# Regenerate initial Powerline prompt
+if [[ "$OSH_THEME" == "powerline-icon" ]]; then
+    __powerline_prompt_command
+fi
+
+# Attach Bash Line Editor
+if [[ -n "${BLE_VERSION:-}" ]]; then
+    ble-attach
 fi
