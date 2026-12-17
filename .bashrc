@@ -359,6 +359,28 @@ case "$OMB_THEME_POWERLINE_ICON_USER" in
     *)         OS_IDENTITY_BG='#4C566A' ;; # Nord fallback
 esac
 
+# Nord-inspired distribution accents
+case "$OMB_THEME_POWERLINE_ICON_USER" in
+    $'\uf306') OS_ACCENT='#D087A0' ;; # Debian
+    $'\uf31b') OS_ACCENT='#D08770' ;; # Ubuntu
+    $'\uf316') OS_ACCENT='#BF616A' ;; # RHEL
+    $'\uf303') OS_ACCENT='#88C0D0' ;; # Arch
+    $'\uf30a') OS_ACCENT='#81A1C1' ;; # Fedora
+    $'\uf302') OS_ACCENT='#ECEFF4' ;; # macOS
+    $'\uf385') OS_ACCENT='#8FBCBB' ;; # CachyOS
+    $'\uf327') OS_ACCENT='#81A1C1' ;; # Kali
+    $'\uf318') OS_ACCENT='#81A1C1' ;; # Slackware
+    $'\uf30d') OS_ACCENT='#B48EAD' ;; # Gentoo
+    $'\uf313') OS_ACCENT='#88C0D0' ;; # NixOS
+    $'\uf322') OS_ACCENT='#B48EAD' ;; # EndeavourOS
+
+    $'\uf314'|$'\uf37d'|$'\uf37e'|\
+    $'\uf30e'|$'\uf32e'|$'\uf312'|$'\uf32b')
+        OS_ACCENT='#A3BE8C' ;;
+
+    *) OS_ACCENT='#88C0D0' ;;
+esac
+
 ## Paths
 
 # Common user binary directories
@@ -668,50 +690,53 @@ export FZF_CTRL_R_OPTS="--exact --preview 'echo {}' --preview-window down:3:wrap
 # Vim-style command-line editing
 set -o vi
 
-
-# Always display username and hostname in Powerline prompt
+# Customized Nordic Powerline segments
 if [[ "$OSH_THEME" == "powerline-icon" ]]; then
-    function __powerline_user_info_prompt {
-        local user_info=""
-        local color=$USER_INFO_THEME_PROMPT_COLOR
-        local secondary_color=$USER_INFO_THEME_PROMPT_SECONDARY_COLOR
 
-        if [[ $THEME_CHECK_SUDO == true ]]; then
-            if sudo -n cat <<< c3bcc5c 2>&1 | grep -q c3bcc5c; then
-                color=${USER_INFO_THEME_PROMPT_COLOR_SUDO}
-            fi
-        fi
-
-        case $POWERLINE_PROMPT_USER_INFO_MODE in
-            sudo)
-                if [[ $color == "$USER_INFO_THEME_PROMPT_COLOR_SUDO" ]]; then
-                    user_info="!"
-                fi
-                ;;
-            *)
-                user_info="${USER}@${HOSTNAME}"
-                if [[ -n "${SSH_CLIENT:-}" ]]; then
-                    user_info="${USER_INFO_SSH_CHAR}${user_info}"
-                fi
-                ;;
-        esac
-
-        if [[ $user_info ]]; then
-            local clock
-            local identity_style
-            local clock_style
-
-            clock=$(date +"${OMB_THEME_POWERLINE_ICON_CLOCK-%X %D}")
-
-            identity_style=$(set_color "$OS_IDENTITY_FG" "$OS_IDENTITY_BG")
-
-            clock_style="${_omb_prompt_normal}"
-            clock_style+=$(set_color "${secondary_color:--}" "${color:--}")
-
-            _omb_util_print "${identity_style} ${OMB_THEME_POWERLINE_ICON_USER} $user_info ${clock_style}${clock:+ $clock}|$color|$secondary_color"
-        fi
-
+    # Distribution logo badge
+    function __powerline_os_badge_prompt {
+        _omb_util_print \
+            "${OMB_THEME_POWERLINE_ICON_USER}|${OS_ACCENT}|#2E3440"
     }
+
+    # Username, hostname and privilege status
+    function __powerline_user_info_prompt {
+        local user_info="${USER}@${HOSTNAME}"
+        local bg="$OS_IDENTITY_BG"
+        local fg="$OS_IDENTITY_FG"
+
+        # SSH indicator
+        if [[ -n "${SSH_CLIENT:-}" ]]; then
+            user_info="${USER_INFO_SSH_CHAR}${user_info}"
+        fi
+
+        # Privilege status
+        if (( EUID == 0 )); then
+            bg='#BF616A'
+            fg='#ECEFF4'
+            user_info=$'\uf0e7 '"$user_info"
+
+        elif command -v sudo >/dev/null 2>&1 &&
+             sudo -Nnv >/dev/null 2>&1; then
+            bg='#EBCB8B'
+            fg='#2E3440'
+            user_info=$'\uf13e '"$user_info"
+        fi
+
+        _omb_util_print "${user_info}|${bg}|${fg}"
+    }
+    # Separate Nordic clock segment
+    function __powerline_nord_clock_prompt {
+        local clock
+        clock=$(date +"${OMB_THEME_POWERLINE_ICON_CLOCK-%X %D}")
+
+        [[ -n "$clock" ]] &&
+            _omb_util_print "${clock}|#434C5E|#D8DEE9"
+    }
+
+    # Powerline segment order
+    POWERLINE_PROMPT="os_badge user_info nord_clock scm python_venv ruby cwd"
+
 fi
 
 # Regenerate initial Powerline prompt
