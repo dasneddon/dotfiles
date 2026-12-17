@@ -428,3 +428,38 @@ set -o vi
 if [[ -n "${BLE_VERSION:-}" ]]; then
     ble-attach
 fi
+
+# Always display username and hostname in Powerline prompt
+if [[ "$OSH_THEME" == "powerline-icon" ]]; then
+    function __powerline_user_info_prompt {
+        local user_info=""
+        local color=$USER_INFO_THEME_PROMPT_COLOR
+        local secondary_color=$USER_INFO_THEME_PROMPT_SECONDARY_COLOR
+
+        if [[ $THEME_CHECK_SUDO == true ]]; then
+            if sudo -n cat <<< c3bcc5c 2>&1 | grep -q c3bcc5c; then
+                color=${USER_INFO_THEME_PROMPT_COLOR_SUDO}
+            fi
+        fi
+
+        case $POWERLINE_PROMPT_USER_INFO_MODE in
+            sudo)
+                if [[ $color == "$USER_INFO_THEME_PROMPT_COLOR_SUDO" ]]; then
+                    user_info="!"
+                fi
+                ;;
+            *)
+                user_info="${USER}@${HOSTNAME}"
+                if [[ -n "${SSH_CLIENT:-}" ]]; then
+                    user_info="${USER_INFO_SSH_CHAR}${user_info}"
+                fi
+                ;;
+        esac
+
+        if [[ $user_info ]]; then
+            local clock
+            clock=$(date +"${OMB_THEME_POWERLINE_ICON_CLOCK-%X %D}")
+            _omb_util_print "$OMB_THEME_POWERLINE_ICON_USER $user_info${clock:+ $clock}|$color|$secondary_color"
+        fi
+    }
+fi
