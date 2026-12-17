@@ -9,6 +9,11 @@ BLE_DIR="$HOME/.local/share/blesh"
 BLE_SRC="$HOME/.local/src/ble.sh"
 RELOAD_FLAG=false
 INSTALL_FAILED=false
+ZSH_DIR="${ZSH:-$HOME/.oh-my-zsh}"
+ZSH_CUSTOM_DIR="${ZSH_CUSTOM:-$ZSH_DIR/custom}"
+P10K_DIR="$ZSH_CUSTOM_DIR/themes/powerlevel10k"
+ZSH_URL="https://github.com/ohmyzsh/ohmyzsh.git"
+P10K_URL="https://github.com/romkatv/powerlevel10k.git"
 
 # Never install user configuration as root.
 if [[ "$EUID" -eq 0 ]]; then
@@ -72,6 +77,7 @@ ensure_command git
 ensure_command gawk
 ensure_command fzf fzf true
 ensure_command zoxide zoxide true
+ensure_command zsh
 
 # Platform-specific dependencies
 case "$OS" in
@@ -141,6 +147,46 @@ if [[ "$INSTALL_FAILED" == true ]]; then
     exit 1
 fi
 
+# Install Oh My Zsh
+if command -v zsh >/dev/null 2>&1; then
+    if [[ ! -r "$ZSH_DIR/oh-my-zsh.sh" ]]; then
+        printf 'Installing Oh My Zsh...\n'
+
+        if git clone --depth=1 "$ZSH_URL" "$ZSH_DIR" &&
+            [[ -r "$ZSH_DIR/oh-my-zsh.sh" ]]; then
+
+            printf 'Oh My Zsh installation complete.\n'
+            RELOAD_FLAG=true
+        else
+            printf 'Oh My Zsh installation failed.\n' >&2
+            INSTALL_FAILED=true
+        fi
+    fi
+
+    # Install Powerlevel10k
+    if [[ -r "$ZSH_DIR/oh-my-zsh.sh" &&
+          ! -r "$P10K_DIR/powerlevel10k.zsh-theme" ]]; then
+
+        printf 'Installing Powerlevel10k...\n'
+
+        if mkdir -p "$ZSH_CUSTOM_DIR/themes" &&
+            git clone --depth=1 "$P10K_URL" "$P10K_DIR" &&
+            [[ -r "$P10K_DIR/powerlevel10k.zsh-theme" ]]; then
+
+            printf 'Powerlevel10k installation complete.\n'
+            RELOAD_FLAG=true
+        else
+            printf 'Powerlevel10k installation failed.\n' >&2
+            INSTALL_FAILED=true
+        fi
+    fi
+fi
+# Report installation failure
+if [[ "$INSTALL_FAILED" == true ]]; then
+    exit 1
+fi
+
+# Signal whether a shell reload is required
 if [[ "$RELOAD_FLAG" == true ]]; then
     exit 100
 fi

@@ -45,6 +45,8 @@ CHANGES=$(
         .bash_profile \
         .profile \
         .blerc \
+        .zshrc \
+        .p10k.zsh \
         .dircolors \
         .vimrc \
         .path.example \
@@ -57,7 +59,7 @@ CHANGES=$(
         "$REPO/" "$DEST/"
 )
 
-# Determine whether Bash configuration has changed
+# Determine whether shell configuration has changed
 if [[ -n "$CHANGES" ]]; then
     printf '%s\n' "$CHANGES"
 
@@ -74,7 +76,8 @@ if [[ -n "$CHANGES" ]]; then
            "${item:2:1}" == + ]] || continue
 
         case "$file" in
-            .bashrc|.bash_profile|.profile|.blerc|.dircolors|\
+            .bashrc|.bash_profile|.profile|.blerc|\
+            .zshrc|.p10k.zsh|.dircolors|\
             .oh-my-bash-custom/*)
                 RELOAD_FLAG=true
                 ;;

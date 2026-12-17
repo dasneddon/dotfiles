@@ -31,3 +31,12 @@ id_ecdsa
 *~
 
 .Rhistory
+
+# Zsh machine-specific files
+.zshrc.local
+.zsh_history
+.zcompdump*
+.zsh_sessions/
+.zshenv.local
+.oh-my-zsh/
+.p10k.zsh.backup
