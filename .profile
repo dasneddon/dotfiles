@@ -27,7 +27,7 @@ export PATH
 # Synchronize dotfiles on interactive Bash login
 case $- in
     *i*)
-        if [ -n "${BASH_VERSION:-}" ]; then
+        if [ -n "${BASH_VERSION:-}" ] && [ "$(id -u)" -ne 0 ]; then
             if [ "${DOTFILES_RELOADED:-0}" = 1 ]; then
                 unset DOTFILES_RELOADED
             elif [ -f "$HOME/dotfiles/scripts/sync-dotfiles.sh" ]; then

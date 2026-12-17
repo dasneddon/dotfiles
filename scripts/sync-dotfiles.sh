@@ -2,6 +2,12 @@
 
 set -euo pipefail
 
+# Prevent privileged dotfiles synchronization
+if (( EUID == 0 )); then
+    printf 'Error: Dotfiles synchronization as root is prohibited.\n' >&2
+    exit 1
+fi
+
 REPO="$HOME/dotfiles"
 DEST="$HOME"
 OSH_DIR="${OSH:-$HOME/.oh-my-bash}"

@@ -40,6 +40,10 @@ dotfiles() {
 
 # Synchronize dotfiles and reload Bash when necessary
 sync-dotfiles() {
+    if (( EUID == 0 )); then
+        printf 'Error: Root dotfiles synchronization is disabled.\n' >&2
+        return 1
+    fi
     local status=0
 
     "$BASH" "$HOME/dotfiles/scripts/sync-dotfiles.sh" ||
