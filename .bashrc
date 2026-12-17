@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+:308m114# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 David Sneddon
 
 # Enable settings only in interactive sessions
@@ -112,6 +112,9 @@ plugins=(
     colored-man-pages
     sudo
 )
+
+source "$OSH"/oh-my-bash.sh
+
 # Automatically select Powerline OS/distribution icon
 function __detect_os_icon {
     case "$(uname -s)" in
@@ -305,7 +308,6 @@ case "$OMB_THEME_POWERLINE_ICON_USER" in
     *)         OS_ICON_COLOR='#EBCB8B' ;; # Generic
 esac
 
-source "$OSH"/oh-my-bash.sh
 
 ## Paths
 
