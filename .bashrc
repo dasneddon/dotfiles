@@ -1,4 +1,4 @@
-:308m114# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 David Sneddon
 
 # Enable settings only in interactive sessions
@@ -308,6 +308,56 @@ case "$OMB_THEME_POWERLINE_ICON_USER" in
     *)         OS_ICON_COLOR='#EBCB8B' ;; # Generic
 esac
 
+# Nord-compatible distribution identity palette
+OS_IDENTITY_FG='#ECEFF4'
+
+case "$OMB_THEME_POWERLINE_ICON_USER" in
+    $'\uf302') OS_IDENTITY_BG='#D8DEE9'
+               OS_IDENTITY_FG='#2E3440' ;; # macOS
+
+    $'\uf306') OS_IDENTITY_BG='#77354D' ;; # Debian
+    $'\uf31b') OS_IDENTITY_BG='#834B36' ;; # Ubuntu
+    $'\uf303') OS_IDENTITY_BG='#285C75' ;; # Arch
+    $'\uf30a') OS_IDENTITY_BG='#355778' ;; # Fedora
+    $'\uf316') OS_IDENTITY_BG='#802F38' ;; # RHEL
+    $'\uf32b') OS_IDENTITY_BG='#326050' ;; # Rocky
+    $'\uf31d') OS_IDENTITY_BG='#80543A' ;; # AlmaLinux
+    $'\uf304') OS_IDENTITY_BG='#654572' ;; # CentOS
+    $'\uf30e') OS_IDENTITY_BG='#4C653C' ;; # Mint
+    $'\uf327') OS_IDENTITY_BG='#36576B' ;; # Kali
+
+    $'\uf314'|$'\uf37d'|$'\uf37e')
+               OS_IDENTITY_BG='#416345' ;; # SUSE
+
+    $'\uf318') OS_IDENTITY_BG='#465578' ;; # Slackware
+    $'\uf32e') OS_IDENTITY_BG='#365C48' ;; # Void
+    $'\uf30d') OS_IDENTITY_BG='#625477' ;; # Gentoo
+    $'\uf300') OS_IDENTITY_BG='#315D78' ;; # Alpine
+    $'\uf313') OS_IDENTITY_BG='#3C5978' ;; # NixOS
+    $'\uf315') OS_IDENTITY_BG='#803A50' ;; # Raspberry Pi
+    $'\uf312') OS_IDENTITY_BG='#32634E' ;; # Manjaro
+    $'\uf32a') OS_IDENTITY_BG='#32636A' ;; # Pop!_OS
+    $'\uf309') OS_IDENTITY_BG='#365C78' ;; # elementary
+    $'\uf32f') OS_IDENTITY_BG='#345E80' ;; # Zorin
+    $'\uf307') OS_IDENTITY_BG='#713344' ;; # Devuan
+    $'\uf321') OS_IDENTITY_BG='#305D80' ;; # Deepin
+    $'\uf329') OS_IDENTITY_BG='#30636A' ;; # Parrot
+    $'\uf322') OS_IDENTITY_BG='#694575' ;; # EndeavourOS
+    $'\uf337') OS_IDENTITY_BG='#784568' ;; # Garuda
+    $'\uf31f') OS_IDENTITY_BG='#315F78' ;; # Artix
+    $'\uf385') OS_IDENTITY_BG='#306459' ;; # CachyOS
+    $'\uf380') OS_IDENTITY_BG='#62517C' ;; # Nobara
+    $'\uf325') OS_IDENTITY_BG='#75602F' ;; # Guix
+    $'\uf342') OS_IDENTITY_BG='#3B527D' ;; # Qubes
+    $'\uf32d') OS_IDENTITY_BG='#365C78' ;; # Solus
+    $'\uf310') OS_IDENTITY_BG='#345D76' ;; # Mageia
+    $'\uf30c') OS_IDENTITY_BG='#78383B' ;; # FreeBSD
+    $'\uf328') OS_IDENTITY_BG='#75602F' ;; # OpenBSD
+    $'\uf024') OS_IDENTITY_BG='#805039' ;; # NetBSD
+    $'\uf17a') OS_IDENTITY_BG='#305D80' ;; # Windows
+
+    *)         OS_IDENTITY_BG='#4C566A' ;; # Nord fallback
+esac
 
 ## Paths
 
@@ -648,21 +698,19 @@ if [[ "$OSH_THEME" == "powerline-icon" ]]; then
 
         if [[ $user_info ]]; then
             local clock
-            local icon_fg
-            local text_fg
+            local identity_style
+            local clock_style
 
             clock=$(date +"${OMB_THEME_POWERLINE_ICON_CLOCK-%X %D}")
 
-            icon_fg=$(set_color "${OS_ICON_COLOR:-#EBCB8B}" -)
+            identity_style=$(set_color "$OS_IDENTITY_FG" "$OS_IDENTITY_BG")
 
-             if [[ "$secondary_color" == "-" || -z "$secondary_color" ]]; then
-                text_fg='\[\e[39m\]'
-            else
-                text_fg=$(set_color "$secondary_color" -)
-            fi
+            clock_style="${_omb_prompt_normal}"
+            clock_style+=$(set_color "${secondary_color:--}" "${color:--}")
 
-            _omb_util_print "${icon_fg}${OMB_THEME_POWERLINE_ICON_USER}${text_fg} $user_info${clock:+ $clock}|$color|$secondary_color"
+            _omb_util_print "${identity_style} ${OMB_THEME_POWERLINE_ICON_USER} $user_info ${clock_style}${clock:+ $clock}|$color|$secondary_color"
         fi
+
     }
 fi
 
