@@ -112,6 +112,198 @@ plugins=(
     colored-man-pages
     sudo
 )
+# Automatically select Powerline OS/distribution icon
+function __detect_os_icon {
+    case "$(uname -s)" in
+        Darwin)     printf '\uf302'; return ;;
+        FreeBSD)    printf '\uf30c'; return ;;
+        OpenBSD)    printf '\uf328'; return ;;
+        NetBSD)     printf '\uf024'; return ;;
+        DragonFly)  printf '\uf30c'; return ;;
+        SunOS)      printf '\uf326'; return ;;
+        CYGWIN*|MINGW*|MSYS*)
+                    printf '\uf17a'; return ;;
+    esac
+
+    # Read distribution identification in an isolated subshell
+    (
+        ID=""
+        ID_LIKE=""
+
+        if [[ -r /etc/os-release ]]; then
+            source /etc/os-release
+        elif [[ -r /usr/lib/os-release ]]; then
+            source /usr/lib/os-release
+        fi
+
+        case "$ID" in
+
+            # Debian family
+            debian)             printf '\uf306' ;;
+            ubuntu)             printf '\uf31b' ;;
+            linuxmint)          printf '\uf30e' ;;
+            kali)               printf '\uf327' ;;
+            raspbian)           printf '\uf315' ;;
+            pop)                printf '\uf32a' ;;
+            elementary)         printf '\uf309' ;;
+            zorin)              printf '\uf32f' ;;
+            devuan)             printf '\uf307' ;;
+            deepin)             printf '\uf321' ;;
+            parrot)             printf '\uf329' ;;
+            mx|mxlinux)         printf '\uf33f' ;;
+            tails)              printf '\uf343' ;;
+            trisquel)           printf '\uf344' ;;
+            neon)               printf '\uf331' ;;
+            lxle)               printf '\uf33e' ;;
+            loc-os|locos)       printf '\uf349' ;;
+            vanilla)            printf '\uf366' ;;
+            linuxlite)          printf '\uf31b' ;;
+            antix)              printf '\uf306' ;;
+            bodhi)              printf '\uf31b' ;;
+            peppermint)         printf '\uf306' ;;
+            dietpi)             printf '\uf315' ;;
+            armbian)            printf '\uf306' ;;
+            proxmox)            printf '\uf306' ;;
+
+            # Arch family
+            arch)               printf '\uf303' ;;
+            cachyos)            printf '\uf385' ;;
+            manjaro)            printf '\uf312' ;;
+            endeavouros)        printf '\uf322' ;;
+            garuda)             printf '\uf337' ;;
+            artix)              printf '\uf31f' ;;
+            archlabs)           printf '\uf31e' ;;
+            archcraft)          printf '\uf345' ;;
+            arcolinux)          printf '\uf346' ;;
+            parabola)           printf '\uf340' ;;
+            hyperbola)          printf '\uf33a' ;;
+            crystal)            printf '\uf348' ;;
+            xerolinux)          printf '\uf34a' ;;
+            blackarch)          printf '\uf303' ;;
+            archarm)            printf '\uf303' ;;
+            steamos)            printf '\uf1b6' ;;
+
+            # Red Hat family
+            rhel)               printf '\uf316' ;;
+            fedora)             printf '\uf30a' ;;
+            centos)             printf '\uf304' ;;
+            rocky)              printf '\uf32b' ;;
+            almalinux)          printf '\uf31d' ;;
+            nobara)             printf '\uf380' ;;
+            coreos|rhcos|fcos)  printf '\uf305' ;;
+            ol)                 printf '\uf316' ;;
+            scientific)         printf '\uf316' ;;
+            qubes)              printf '\uf342' ;;
+            amzn)               printf '\uf270' ;;
+            bazzite|bluefin|aurora)
+                                printf '\uf30a' ;;
+
+            # SUSE family
+            opensuse-tumbleweed)
+                                printf '\uf37d' ;;
+            opensuse-leap)      printf '\uf37e' ;;
+            opensuse*|suse|sles|sled)
+                                printf '\uf314' ;;
+
+            # Mandriva family
+            mandriva|openmandriva)
+                                printf '\uf311' ;;
+            mageia)             printf '\uf310' ;;
+            pclinuxos)          printf '\uf311' ;;
+
+            # Gentoo family
+            gentoo)             printf '\uf30d' ;;
+            sabayon)            printf '\uf317' ;;
+            funtoo)             printf '\uf30d' ;;
+            calculate)          printf '\uf30d' ;;
+
+            # Independent distributions
+            alpine)             printf '\uf300' ;;
+            slackware)          printf '\uf318' ;;
+            void)               printf '\uf32e' ;;
+            nixos)              printf '\uf313' ;;
+            guix)               printf '\uf325' ;;
+            solus)              printf '\uf32d' ;;
+            aosc)               printf '\uf301' ;;
+            puppy)              printf '\uf341' ;;
+            postmarketos)       printf '\uf374' ;;
+            openwrt)            printf '\uf382' ;;
+            biglinux)           printf '\uf347' ;;
+            clear-linux-os)     printf '\uf31a' ;;
+            tinycore)           printf '\uf31a' ;;
+            kaos)               printf '\uf31a' ;;
+            chimera)            printf '\uf31a' ;;
+            crux)               printf '\uf31a' ;;
+            kiss)               printf '\uf31a' ;;
+            adelie)             printf '\uf31a' ;;
+
+            # Unknown distribution: detect parent family
+            *)
+                case " $ID_LIKE " in
+                    *" arch "*)      printf '\uf303' ;;
+                    *" ubuntu "*)    printf '\uf31b' ;;
+                    *" debian "*)    printf '\uf306' ;;
+                    *" rhel "*)      printf '\uf316' ;;
+                    *" fedora "*)    printf '\uf30a' ;;
+                    *" centos "*)    printf '\uf304' ;;
+                    *" suse "*)      printf '\uf314' ;;
+                    *" gentoo "*)    printf '\uf30d' ;;
+                    *" alpine "*)    printf '\uf300' ;;
+                    *" slackware "*) printf '\uf318' ;;
+                    *)              printf '\uf31a' ;;
+                esac
+                ;;
+        esac
+    )
+}
+
+OMB_THEME_POWERLINE_ICON_USER="$(__detect_os_icon)"
+unset -f __detect_os_icon
+
+# Distribution-specific logo colors
+case "$OMB_THEME_POWERLINE_ICON_USER" in
+    $'\uf302') OS_ICON_COLOR='#ECEFF4' ;; # macOS
+    $'\uf306') OS_ICON_COLOR='#D70A53' ;; # Debian
+    $'\uf31b') OS_ICON_COLOR='#E95420' ;; # Ubuntu
+    $'\uf303') OS_ICON_COLOR='#1793D1' ;; # Arch
+    $'\uf30a') OS_ICON_COLOR='#51A2DA' ;; # Fedora
+    $'\uf316') OS_ICON_COLOR='#EE0000' ;; # RHEL
+    $'\uf32b') OS_ICON_COLOR='#10B981' ;; # Rocky
+    $'\uf31d') OS_ICON_COLOR='#FF6F00' ;; # AlmaLinux
+    $'\uf304') OS_ICON_COLOR='#932279' ;; # CentOS
+    $'\uf30e') OS_ICON_COLOR='#87CF3E' ;; # Mint
+    $'\uf327') OS_ICON_COLOR='#557C94' ;; # Kali
+    $'\uf314') OS_ICON_COLOR='#73BA25' ;; # openSUSE
+    $'\uf37d') OS_ICON_COLOR='#73BA25' ;; # Tumbleweed
+    $'\uf37e') OS_ICON_COLOR='#73BA25' ;; # Leap
+    $'\uf318') OS_ICON_COLOR='#5476A8' ;; # Slackware
+    $'\uf32e') OS_ICON_COLOR='#478061' ;; # Void
+    $'\uf30d') OS_ICON_COLOR='#B19CD9' ;; # Gentoo
+    $'\uf300') OS_ICON_COLOR='#5DADE2' ;; # Alpine
+    $'\uf313') OS_ICON_COLOR='#7EBAE4' ;; # NixOS
+    $'\uf315') OS_ICON_COLOR='#C51A4A' ;; # Raspberry Pi
+    $'\uf312') OS_ICON_COLOR='#35BF5C' ;; # Manjaro
+    $'\uf32a') OS_ICON_COLOR='#48B9C7' ;; # Pop!_OS
+    $'\uf309') OS_ICON_COLOR='#64BAFF' ;; # elementary
+    $'\uf32f') OS_ICON_COLOR='#15A6F0' ;; # Zorin
+    $'\uf307') OS_ICON_COLOR='#A80030' ;; # Devuan
+    $'\uf321') OS_ICON_COLOR='#2CA7F8' ;; # Deepin
+    $'\uf329') OS_ICON_COLOR='#15E0ED' ;; # Parrot
+    $'\uf322') OS_ICON_COLOR='#9B59B6' ;; # EndeavourOS
+    $'\uf337') OS_ICON_COLOR='#FF4081' ;; # Garuda
+    $'\uf31f') OS_ICON_COLOR='#10A0CC' ;; # Artix
+    $'\uf385') OS_ICON_COLOR='#00CC88' ;; # CachyOS
+    $'\uf380') OS_ICON_COLOR='#A78BFA' ;; # Nobara
+    $'\uf325') OS_ICON_COLOR='#FFCC00' ;; # Guix
+    $'\uf342') OS_ICON_COLOR='#3874D8' ;; # Qubes
+    $'\uf32d') OS_ICON_COLOR='#5294E2' ;; # Solus
+    $'\uf310') OS_ICON_COLOR='#2397D4' ;; # Mageia
+    $'\uf30c') OS_ICON_COLOR='#AB2B28' ;; # FreeBSD
+    $'\uf328') OS_ICON_COLOR='#F2CA30' ;; # OpenBSD
+    $'\uf024') OS_ICON_COLOR='#FF6600' ;; # NetBSD
+    $'\uf17a') OS_ICON_COLOR='#00ADEF' ;; # Windows
+    *)         OS_ICON_COLOR='#EBCB8B' ;; # Generic
+esac
 
 source "$OSH"/oh-my-bash.sh
 
@@ -458,8 +650,20 @@ if [[ "$OSH_THEME" == "powerline-icon" ]]; then
 
         if [[ $user_info ]]; then
             local clock
+            local icon_fg
+            local text_fg
+
             clock=$(date +"${OMB_THEME_POWERLINE_ICON_CLOCK-%X %D}")
-            _omb_util_print "$OMB_THEME_POWERLINE_ICON_USER $user_info${clock:+ $clock}|$color|$secondary_color"
+
+            icon_fg=$(set_color "${OS_ICON_COLOR:-#EBCB8B}" -)
+
+             if [[ "$secondary_color" == "-" || -z "$secondary_color" ]]; then
+                text_fg='\[\e[39m\]'
+            else
+                text_fg=$(set_color "$secondary_color" -)
+            fi
+
+            _omb_util_print "${icon_fg}${OMB_THEME_POWERLINE_ICON_USER}${text_fg} $user_info${clock:+ $clock}|$color|$secondary_color"
         fi
     }
 fi
