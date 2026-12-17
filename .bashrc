@@ -117,6 +117,11 @@ plugins=(
     sudo
 )
 
+# Root receives manually deployed Oh My Bash updates only
+if (( EUID == 0 )); then
+    DISABLE_AUTO_UPDATE=true
+fi
+
 source "$OSH"/oh-my-bash.sh
 
 # Automatically select Powerline OS/distribution icon
