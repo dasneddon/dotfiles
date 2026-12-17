@@ -720,7 +720,6 @@ if [[ "$OSH_THEME" == "powerline-icon" ]]; then
              sudo -Nnv >/dev/null 2>&1; then
             bg='#EBCB8B'
             fg='#2E3440'
-            user_info=$'\uf13e '"$user_info"
         fi
 
         _omb_util_print "${user_info}|${bg}|${fg}"
